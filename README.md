@@ -1,8 +1,12 @@
 # Калькулятор
 
+[English](README.en.md) · Русский
+
 Настольный калькулятор с предварительным результатом. Выражение видно слева, ответ обновляется справа по мере ввода.
 
-![Окно приложения — Калькулятор](docs/preview.png)
+![Окно приложения — Калькулятор](docs/demo.gif)
+
+[Статичный снимок](docs/preview.png)
 
 ## Запуск
 
@@ -31,3 +35,9 @@ dotnet run --project Calculator.csproj
 [CalculatorViewModel.cs](CalculatorViewModel.cs) связывает кнопки с командами. [ExpressionManager.cs](ExpressionManager.cs) обрабатывает корни, степени и факториалы, затем передаёт арифметическое выражение в `DataTable.Compute`.
 
 Проверить сборку без открытия окна можно командой `dotnet build Calculator.csproj -c Release`.
+
+[Тесты вычислений](tests/Program.cs) проверяют ввод в двух локалях, границу факториала, неполное выражение, удаление символа и очистку.
+
+```sh
+dotnet run --project tests/Checks.csproj -c Release
+```
