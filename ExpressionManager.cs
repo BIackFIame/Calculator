@@ -1,7 +1,7 @@
 using System;
 using System.Text.RegularExpressions;
 using System.Data;
-using System.Linq;
+using System.Globalization;
 
 namespace CalculatorApp
 {
@@ -47,7 +47,7 @@ namespace CalculatorApp
                     return $"({EvaluatePower(baseValue, exponent) ?? string.Empty})";
                 });
 
-                processedExpression = Regex.Replace(processedExpression, @"(\d+)!", match =>
+                processedExpression = Regex.Replace(processedExpression, @"(?<![\d.])(\d+)!", match =>
                 {
                     string argument = match.Groups[1].Value;
                     return $"({EvaluateFactorial(argument) ?? string.Empty})";
@@ -72,24 +72,25 @@ namespace CalculatorApp
 
         public string? EvaluateSquareRoot(string argument)
         {
-            double value = double.Parse(argument);
+            double value = double.Parse(argument, CultureInfo.InvariantCulture);
             double result = Math.Sqrt(value);
-            return result.ToString();
+            return result.ToString(CultureInfo.InvariantCulture);
         }
 
         public string? EvaluatePower(string baseValue, string exponent)
         {
-            double value = double.Parse(baseValue);
-            double power = double.Parse(exponent);
+            double value = double.Parse(baseValue, CultureInfo.InvariantCulture);
+            double power = double.Parse(exponent, CultureInfo.InvariantCulture);
             double result = Math.Pow(value, power);
-            return result.ToString();
+            return result.ToString(CultureInfo.InvariantCulture);
         }
 
         public string? EvaluateFactorial(string argument)
         {
             int value = int.Parse(argument);
-            int result = Enumerable.Range(1, value).Aggregate(1, (p, item) => p * item);
-            return result.ToString();
+            decimal result = 1;
+            for (int i = 2; i <= value; i++) result *= i;
+            return result.ToString(CultureInfo.InvariantCulture);
         }
 
         public string GetCurrentExpression()
