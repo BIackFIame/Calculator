@@ -50,7 +50,11 @@ namespace CalculatorApp
                 processedExpression = Regex.Replace(processedExpression, @"(?<![\d.])(\d+)!", match =>
                 {
                     string argument = match.Groups[1].Value;
-                    return $"({EvaluateFactorial(argument) ?? string.Empty})";
+                    // Compute parses integers above Int64.MaxValue as double and loses digits.
+                    string factorial = EvaluateFactorial(argument)!;
+                    return factorial.Length > 19
+                        ? $"Convert('{factorial}', 'System.Decimal')"
+                        : $"({factorial})";
                 });
 
                 processedExpression = Regex.Replace(processedExpression, @"(\d+(\.\d+)?)\^\((\d+(\.\d+)?)\)", match =>
